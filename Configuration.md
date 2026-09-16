@@ -58,32 +58,7 @@ If the token is present but the name is not in `commands.yaml`, that is not an a
 
 ### commands.yaml
 
-Path to the YAML file of command names. Edit the file in the **Commands** pane after this path is saved. An empty path skips matching (Start still works). A missing, unreadable, or invalid file **fails Start**. Saving commands in the Commands pane reloads the matcher without needing YouTube Start.
-
-![Commands pane](https://raw.githubusercontent.com/HardDie/ytmemchat_wails/main/docs/screenshots/commands.png)
-
-Each command:
-
-| Field | Meaning |
-|---|---|
-| **Name** | Trigger after the token (`jump` for `@jump`). Must be unique ignoring case. |
-| **File** | Media file relative to the media folder (`jump.webm`, or `clips/jump.mp4`). The folder icon picks a file inside that folder and stores the path without the folder prefix. |
-| **Volume** | Overlay playback gain. Leave blank to omit it; playback uses `1`. When set: non-negative, at most two decimal digits. |
-| **Scale** | Visual size multiplier. Same rules as volume; omitted means `1`. |
-
-Example after Save YAML:
-
-```yaml
-commands:
-  - name: "jump"
-    file: "jump.webm"
-    volume: 0.5
-  - name: "dance"
-    file: "dancing_cat.gif"
-    scale: 1.2
-```
-
-Use **Add command** / **Save YAML** on Commands. **Reload** discards unsaved edits. The per-row test control sends that clip to the overlay without a live chat line.
+Path to the YAML file of command names. Edit it in the **Commands** pane after this path is saved. See [Commands](Commands).
 
 ### Media folder
 
