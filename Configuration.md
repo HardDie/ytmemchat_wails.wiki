@@ -32,15 +32,11 @@ Click **Interact** on that source once and use the page’s enable-audio control
 
 Required to **Start**. This is the YouTube video ID (`v=` in the watch URL, or the last segment of a `/live/…` URL), not the full URL. The video must be live with chat enabled when you Start.
 
-**Find latest** (same row) replaces the ID with that channel’s current live stream, or the next upcoming one if nothing is live. VODs are skipped. It needs a YouTube API key and a video ID already in the field (any recent video from the channel is enough). It does not save until you click Save or Start.
+**Find latest** (same row) replaces the ID with that channel’s current live stream, or the next upcoming one if nothing is live. VODs are skipped. It needs a [YouTube API key](YouTube-API-key) and a video ID already in the field (any recent video from the channel is enough). It does not save until you click Save or Start.
 
 ### YouTube API key
 
-Optional. Leave empty to read the public live chat page (no-key client). A non-empty key uses [YouTube Data API v3](https://developers.google.com/youtube/v3) only. A wrong or disabled key does **not** fall back to the no-key client; Home shows that the key is invalid and you must clear or fix it.
-
-Without a key, YouTube may hide messages it marks as spam or otherwise “bad”. Those lines never reach ytmemchat. Details are on [Getting Started](Getting-Started#which-messages-you-will-see).
-
-The key is stored in the local settings file (mode `0600`). It is never logged.
+Optional. Empty uses the public live chat page. See [YouTube API key](YouTube-API-key) for what this token is, how to create one, and the default quota.
 
 ### HTTP port
 
