@@ -81,4 +81,4 @@ Studio chat (and a later setup that uses a YouTube API key) can show a fuller fe
 
 ## Next
 
-When you want meme alerts, TTS, an API key, or the interrupt shortcut, see [Configuration](Configuration.md). Alert matches play on the overlay and are not spoken.
+When you want meme alerts, TTS, an API key, or the interrupt shortcut, see [Configuration](Configuration). Alert matches play on the overlay and are not spoken.
