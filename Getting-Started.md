@@ -81,4 +81,4 @@ Studio chat (and a later setup that uses a YouTube API key) can show a fuller fe
 
 ## Next
 
-When you want the official YouTube Data API feed, meme alerts, or TTS, enable those on **Configuration**. Wiki pages for those setups come next.
+When you want meme alerts, TTS, an API key, or the interrupt shortcut, see [Configuration](Configuration.md). Alert matches play on the overlay and are not spoken.
