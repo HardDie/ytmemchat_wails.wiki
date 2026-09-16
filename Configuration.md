@@ -22,7 +22,7 @@ Alerts and TTS both play on the overlay page, not in the operator window. Add an
 http://127.0.0.1:8080/obs/overlay
 ```
 
-Click **Interact** on that source once and use the page’s enable-audio control so the browser is allowed to autoplay sound.
+Click **Interact** on that source once and use the page’s enable-audio control so the browser is allowed to autoplay sound. Chat Browser Source query parameters are on [Chat URL](Chat-URL).
 
 ---
 
@@ -36,7 +36,7 @@ Required to **Start**. This is the YouTube video ID (`v=` in the watch URL, or t
 
 ### YouTube API key
 
-Optional. Empty uses the public live chat page. See [YouTube API key](YouTube-API-key) for what this token is, how to create one, and the default quota.
+Optional. Empty uses the public live chat page. See [YouTube API key](YouTube-API-key) for what this token is, how to create one, and the default quota. With a key, **Home** shows spent units today (this app’s count; `liveChatMessages.list` is 5 units).
 
 ### HTTP port
 
