@@ -4,6 +4,8 @@
 * [Chat URL](Chat-URL)
 * [Configuration](Configuration)
 * [Commands](Commands)
+* [Setting up commands](Setting-up-commands)
+* [Text to speech](Text-to-speech)
 * [Test](Test)
 * [YouTube API key](YouTube-API-key)
 * [Update](Update)

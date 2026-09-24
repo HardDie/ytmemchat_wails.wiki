@@ -64,7 +64,7 @@ http://127.0.0.1:8080/obs/chat?cap=none
 http://127.0.0.1:8080/obs/overlay
 ```
 
-The page is already transparent. TTS and command audio play with **no click** in an OBS Browser Source. There is no Enable Audio button.
+The page is already transparent. TTS and command audio play with **no click** in an OBS Browser Source. There is no Enable Audio button. Setup is on [Setting up commands](Setting-up-commands) and [Text to speech](Text-to-speech).
 
 | Parameter | Default | Values | What it changes |
 |---|---|---|---|

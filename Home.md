@@ -7,6 +7,8 @@ ytmemchat reads YouTube live chat and drives an OBS overlay: on-stream messages,
 * [Chat URL](Chat-URL) — OBS Browser Source query parameters (`transparent`, `fontSize`, `textColor`, `cap`). `v` is added by the app.
 * [Configuration](Configuration) — every settings field; alerts run before TTS
 * [Commands](Commands) — edit `commands.yaml` (name, file, volume, scale)
+* [Setting up commands](Setting-up-commands) — alerts on, media folder, overlay Browser Source
+* [Text to speech](Text-to-speech) — voice, and the overlay source OBS must load
 * [Test](Test) — send a fake chat line; flush OBS chat
 * [YouTube API key](YouTube-API-key) — what the Google token is, how to create one, default quota; Home shows spent units when a key is set
 * [Update](Update) — check GitHub Releases and replace this install
