@@ -22,7 +22,7 @@ Alerts and TTS both play on the overlay page, not in the operator window. Add an
 http://127.0.0.1:8080/obs/overlay
 ```
 
-Sound-only TTS and command audio draw nothing. `?debugAudio=1` shows a green square while that audio plays. Chat Browser Source query parameters are on [Chat URL](Chat-URL).
+Sound-only TTS and command audio draw nothing. Chat Browser Source query parameters are on [Chat URL](Chat-URL).
 
 ---
 

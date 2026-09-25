@@ -62,11 +62,7 @@ http://127.0.0.1:8080/obs/overlay
 4. Leave **Custom CSS** empty.
 5. Turn on **Control audio via OBS** so clip sound is in the mixer and on the stream.
 
-The page background is already transparent. A video or picture gets a white rounded frame. A sound-only command draws nothing. Add `?debugAudio=1` to show a green square while that audio plays:
-
-```text
-http://127.0.0.1:8080/obs/overlay?debugAudio=1
-```
+The page background is already transparent. A video or picture gets a white rounded frame. A sound-only command draws nothing.
 
 The app adds a `v` query so OBS loads the page for this build. Leave `v` off the URL you paste. Details shared with the chat page are on [Chat URL](Chat-URL#overlay-url).
 

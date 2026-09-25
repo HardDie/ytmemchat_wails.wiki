@@ -26,13 +26,7 @@ http://127.0.0.1:8080/obs/overlay
 4. Leave **Custom CSS** empty.
 5. Turn on **Control audio via OBS**. That puts overlay audio in the OBS mixer. Raise that source if the stream is silent. Mute it and speech stops on the stream.
 
-The page is already transparent. Nothing is drawn while someone is speaking. To see a green square during speech (or command audio), use:
-
-```text
-http://127.0.0.1:8080/obs/overlay?debugAudio=1
-```
-
-`debugAudio=true` is the same. Take it off for the real scene.
+The page is already transparent. Nothing is drawn while someone is speaking.
 
 The app adds `v` so OBS loads this build’s page. Do not type `v` yourself.
 
