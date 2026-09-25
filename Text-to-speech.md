@@ -25,7 +25,6 @@ http://127.0.0.1:8080/obs/overlay
 3. Set **Width** and **Height** large enough that the source stays in the scene. Full canvas (`1920×1080`) matches command clips. Speech itself draws nothing, but a hidden or zero-size source does not stay loaded.
 4. Leave **Custom CSS** empty.
 5. Turn on **Control audio via OBS**. That puts overlay audio in the OBS mixer. Raise that source if the stream is silent. Mute it and speech stops on the stream.
-6. Do **not** turn on **Interact**. There is no Enable Audio button and no click.
 
 The page is already transparent. Nothing is drawn while someone is speaking. To see a green square during speech (or command audio), use:
 
@@ -35,7 +34,7 @@ http://127.0.0.1:8080/obs/overlay?debugAudio=1
 
 `debugAudio=true` is the same. Take it off for the real scene.
 
-The app adds `v` so OBS loads this build’s page. Do not type `v` yourself. A desktop Chrome tab may still block autoplay until you click the page. An OBS Browser Source does not.
+The app adds `v` so OBS loads this build’s page. Do not type `v` yourself.
 
 **Shutdown source when not visible** unloads the page when this source is hidden or the current scene does not include it. Speech for that moment is dropped. Put the overlay on every scene that should talk, or leave the source visible.
 

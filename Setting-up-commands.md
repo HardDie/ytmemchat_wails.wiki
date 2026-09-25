@@ -61,7 +61,6 @@ http://127.0.0.1:8080/obs/overlay
 3. Set **Width** and **Height** to the area where clips may appear. Full canvas (`1920×1080`) is the usual choice. Clips are placed at random inside this rectangle, slightly rotated, up to about 400×400 pixels before **Scale**.
 4. Leave **Custom CSS** empty.
 5. Turn on **Control audio via OBS** so clip sound is in the mixer and on the stream.
-6. You do not need **Interact**. There is no click to unlock audio.
 
 The page background is already transparent. A video or picture gets a white rounded frame. A sound-only command draws nothing. Add `?debugAudio=1` to show a green square while that audio plays:
 
