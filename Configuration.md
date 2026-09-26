@@ -1,18 +1,8 @@
 # Configuration
 
-Every setting on the **Configuration** pane is stored on this machine.
+Every setting on the **Configuration** pane is stored on this machine. Chat and overlay URLs stay on **Home**. Click **Save changes** to persist. **Start** on Home also saves the form first.
 
-How saving works:
-
-- Chat and overlay URLs stay on **Home**.
-- Click **Save changes** to persist.
-- **Start** on Home also saves the form first.
-
-Until you turn them on:
-
-- Alerts and TTS stay off.
-- Chat still works with both off.
-- See [Getting Started](Getting-Started).
+Alerts and TTS stay off until you turn them on. Chat still works with both off. See [Getting Started](Getting-Started).
 
 ![Configuration pane](https://raw.githubusercontent.com/HardDie/ytmemchat_wails/main/docs/screenshots/config.png)
 
@@ -21,39 +11,18 @@ Until you turn them on:
 Each new chat line is handled in this order:
 
 1. The line is always sent to the **chat** page (`/obs/chat`).
-2. If **Alerts** is on and the text matches a command, the **overlay** plays that media.
-   - TTS is skipped for that line.
+2. If **Alerts** is on and the text matches a command, the **overlay** plays that media. TTS is skipped for that line.
 3. If there was no alert match and **Text to speech** is on, the overlay speaks the line.
 
-What `@jump` does:
+A viewer who types `@jump` sees the message in chat and gets the jump clip. The message is **not** read aloud. A line with no matching command can be spoken. Step-by-step: [Setting up commands](Setting-up-commands) and [Text to speech](Text-to-speech).
 
-- The message shows in chat.
-- The jump clip plays.
-- The message is **not** read aloud.
-
-A line with no matching command can be spoken.
-
-Step-by-step pages:
-
-- [Setting up commands](Setting-up-commands).
-- [Text to speech](Text-to-speech).
-
-Alerts and TTS both play on the overlay page.
-
-Where they do not play:
-
-- The operator window.
-
-Add an OBS **Browser Source** for:
+Alerts and TTS both play on the overlay page, not in the operator window. Add an OBS **Browser Source** for:
 
 ```text
 http://127.0.0.1:8080/obs/overlay
 ```
 
-Also:
-
-- Sound-only TTS and command audio draw nothing.
-- Chat Browser Source query parameters are on [Chat URL](Chat-URL).
+Sound-only TTS and command audio draw nothing. Chat Browser Source query parameters are on [Chat URL](Chat-URL).
 
 ---
 
@@ -61,143 +30,59 @@ Also:
 
 ### Stream / video ID
 
-What to paste:
+Required to **Start**. Paste the YouTube video ID, not the full URL. It is `v=` in the watch URL, or the last segment of a `/live/…` URL. The video must be live with chat enabled when you Start.
 
-- Required to **Start**.
-- The YouTube video ID.
-- `v=` in the watch URL.
-- Or the last segment of a `/live/…` URL.
-- Not the full URL.
-- The video must be live with chat enabled when you Start.
-
-**Find latest** (same row) does this:
-
-- Replaces the ID with that channel’s current live stream.
-- Or the next upcoming one if nothing is live.
-- Skips VODs.
-
-What it needs:
-
-- A [YouTube API key](YouTube-API-key).
-- A video ID already in the field.
-- Any recent video from the channel is enough.
-
-It does not save until you click Save or Start.
+**Find latest** (same row) replaces the ID with that channel’s current live stream, or the next upcoming one if nothing is live. VODs are skipped. It needs a [YouTube API key](YouTube-API-key) and a video ID already in the field. Any recent video from the channel is enough. It does not save until you click Save or Start.
 
 ### YouTube API key
 
-The field:
+Optional. Empty uses the public live chat page. See [YouTube API key](YouTube-API-key) for what this token is, how to create one, and the default quota.
 
-- Optional.
-- Empty uses the public live chat page.
-
-[YouTube API key](YouTube-API-key) covers:
-
-- What this token is.
-- How to create one.
-- The default quota.
-
-With a key, **Home** shows spent units today:
-
-- This app’s count.
-- `liveChatMessages.list` is 5 units.
-
-Where the key is stored:
-
-- The OS keychain, when that vault works.
-- Otherwise the settings file.
+With a key, **Home** shows spent units today. That is this app’s count. `liveChatMessages.list` is 5 units. When the OS keychain works, the key is stored there. Otherwise it stays in the settings file.
 
 ### HTTP port
 
-The port:
-
-- Local listen port for OBS pages.
-- Default `8080`.
-- You can enter `8080` or `:8080`.
-- Saving a different port restarts the listener.
-- Copy the new URLs from Home.
+Local listen port for OBS pages. Default `8080`. You can enter `8080` or `:8080`. Saving a different port restarts the listener. Copy the new URLs from Home.
 
 ---
 
 ## Alerts
 
-When Alerts is off:
-
-- That is the first-launch state.
-- Command matching is skipped.
-- Every line can go to TTS if TTS is on.
+Off on first launch. When off, command matching is skipped, and every line can go to TTS if TTS is on.
 
 When on, extra fields appear:
 
 ### Command token
 
-The token:
+A single character that marks a command in chat. Default `@`.
 
-- A single character that marks a command in chat.
-- Default `@`.
+Token `@` and name `jump` match `@jump`, including `please @jump now`. The word right after the first token is the command name. Matching is case-insensitive. `@Jump` is `jump`.
 
-What matches:
-
-- Token `@` and command name `jump` match `@jump`.
-- Also `please @jump now`.
-- The word right after the first token is the command name.
-- Matching is case-insensitive.
-- `@Jump` is `jump`.
-
-If the name is missing from `commands.yaml`:
-
-- That is not an alert.
-- TTS may still speak the line.
+If the token is present but the name is not in `commands.yaml`, that is not an alert. TTS may still speak the line.
 
 ### Media folder
 
-The folder:
+Directory of those files. They are served at `/obs/media/`. The overlay loads `/obs/media/<file>`. If this folder is empty, media URLs 404.
 
-- Directory of those files.
-- Served at `/obs/media/`.
-- The overlay loads `/obs/media/<file>`.
-- If this folder is empty, media URLs 404.
-
-`commands.yaml`:
-
-- The path is `<media folder>/commands.yaml`.
-- The Commands pane creates that file when you save the first command.
-- See [Commands](Commands).
+`commands.yaml` is `<media folder>/commands.yaml`. The Commands pane creates that file when you save the first command. See [Commands](Commands).
 
 ### Use custom commands.yaml path
 
-The custom path:
+Off by default. Turn it on to pick a YAML file outside the media folder. Browse still picks an existing `.yaml` or `.yml`.
 
-- Off by default.
-- Turn it on to pick a YAML file outside the media folder.
-- Browse still picks an existing `.yaml` or `.yml`.
-- A missing custom file fails Start.
-- Unchecking this and saving returns to the file inside the media folder.
-- The old custom file stays on disk.
+A missing custom file fails Start. Unchecking this and saving returns to the file inside the media folder. The old custom file stays on disk.
 
-Files in the media tree:
-
-- Typical files are sound (`mp3`, `wav`), video (`webm`, `mp4`), or a GIF.
-- Keep files inside this tree.
-- The picker rejects paths outside it.
+Typical files are sound (`mp3`, `wav`), video (`webm`, `mp4`), or a GIF. Keep files inside this tree. The picker rejects paths outside it.
 
 ---
 
 ## Text to speech
 
-When TTS is on or off:
-
-- Off on first launch.
-- When on, lines that **did not** match an alert are synthesized.
-- They are played on the overlay.
+Off on first launch. When on, lines that did not match an alert are synthesized and played on the overlay.
 
 ### Voice
 
-The voice:
-
-- The operating-system voice.
-- The list comes from this machine.
-- Leave empty for the OS default.
+The operating-system voice. The list comes from this machine. Leave empty for the OS default.
 
 | OS | Engine |
 |---|---|
@@ -205,87 +90,34 @@ The voice:
 | Windows | PowerShell `System.Speech` |
 | Linux | `espeak` (install it if the list is empty) |
 
-Before speech:
+Emoji is stripped before speech. A line that is only emoji is not spoken. Speech plays in OBS, not on the ytmemchat host speakers.
 
-- Emoji is stripped.
-- A line that is only emoji is not spoken.
-
-Where speech plays:
-
-- In OBS.
-- Not on the ytmemchat host speakers.
-
-If Alerts is off:
-
-- Every chat line can be spoken.
-- That includes `@jump` as ordinary text.
-- Turn alerts on first if commands should play media instead of being read.
+If Alerts is off, every chat line can be spoken, including `@jump` as ordinary text. Turn alerts on first if commands should play media instead of being read.
 
 ---
 
 ## Interrupt shortcut
 
-What it stops:
+Stops **only the TTS line that is playing**. Queued speech still plays. It does not stop a meme alert that is already playing.
 
-- **Only the TTS line that is playing**.
-
-What keeps going:
-
-- Queued speech.
-- A meme alert that is already playing.
-
-The default:
-
-- On by default.
-- Combination is `Ctrl+Shift+I`.
-- That is Control, not Command.
-- So it does not steal macOS app shortcuts.
+On by default. The combination is `Ctrl+Shift+I`. That is Control, not Command, so it does not steal macOS app shortcuts.
 
 ### Key combination
 
-1. Click **Set**.
-2. Press a shortcut that includes at least one modifier:
-   - Ctrl
-   - Cmd
-   - Alt
-   - Shift
-3. Save to apply.
+1. Click **Set**, then press a shortcut that includes at least one of Ctrl, Cmd, Alt, or Shift.
+2. Save to apply.
 
-While recording:
+Escape cancels recording. **Default** restores `Ctrl+Shift+I`.
 
-- Escape cancels.
-- **Default** restores `Ctrl+Shift+I`.
+The shortcut is global. It works while OBS is fullscreen and while this window is in the background. Linux needs X11, not a pure Wayland session. If registration fails, Configuration and Home show the error.
 
-Where the shortcut works:
-
-- It is global.
-- OBS can be fullscreen.
-- This window can be in the background.
-
-On Linux:
-
-- Needs X11.
-- Not a pure Wayland session.
-
-If registration fails, Configuration and Home show the error.
-
-The same action elsewhere:
-
-- **Interrupt speech** on Home.
-- `POST /api/interrupt` when the HTTP API is on.
+Home also has **Interrupt speech** for the same action. `POST /api/interrupt` does too when the HTTP API is on.
 
 ---
 
 ## HTTP API
 
-On first launch:
-
-- The HTTP API is off.
-
-When on:
-
-- The local server exposes operator endpoints.
-- Those endpoints are not for OBS.
+Off on first launch. When on, the local server exposes operator endpoints. Those endpoints are not for OBS.
 
 ```bash
 curl -X POST http://127.0.0.1:8080/api/webhook \
@@ -295,18 +127,9 @@ curl -X POST http://127.0.0.1:8080/api/webhook \
 curl -X POST http://127.0.0.1:8080/api/interrupt
 ```
 
-`/api/webhook`:
+`/api/webhook` injects a fake chat line through the same alerts-then-TTS path. The author is `webhook`. YouTube Start is not required.
 
-- Injects a fake chat line.
-- Uses the same alerts-then-TTS path.
-- The author is `webhook`.
-- YouTube Start is not required.
-
-The **Test** pane Send button:
-
-- Uses the same path.
-- The author is `test`.
-- Does **not** need this toggle.
+The **Test** pane Send button is the same path. The author is `test`. Send does **not** need this toggle.
 
 ---
 
@@ -322,8 +145,4 @@ Typical locations:
 | Windows | `%AppData%\ytmemchat\config.json` |
 | Linux | `~/.config/ytmemchat/config.json` |
 
-The file:
-
-- Do not put secrets in the git repo.
-- Mode is `0600`.
-- It can hold the API key.
+Do not put secrets in the git repo. The file mode is `0600` because it can hold the API key.
