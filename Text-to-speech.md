@@ -1,42 +1,90 @@
 # Text to speech
 
-Text to speech reads a chat line aloud **in OBS**, on the overlay page. The ytmemchat window does not speak, and the app does not play the line on the computer’s speakers by itself.
+Text to speech reads a chat line aloud **in OBS**, on the overlay page.
 
-TTS is off on first launch. A line that matched a [command](Setting-up-commands) is not spoken.
+Where it does not play:
+
+- The ytmemchat window does not speak.
+- The app does not play the line on the computer’s speakers by itself.
+
+On first launch:
+
+- TTS is off.
+- A line that matched a [command](Setting-up-commands) is not spoken.
 
 ## What you need
 
 - ytmemchat running
-- [OBS Studio](https://obsproject.com/) on the **same computer**, with a Browser Source pointed at the **overlay** URL
-- A voice on this operating system (below)
+- [OBS Studio](https://obsproject.com/) on the **same computer**
+  - With a Browser Source pointed at the **overlay** URL.
+- A voice on this operating system
+  - See below.
 
-The chat Browser Source is not enough. Chat only draws messages. Speech is a separate page.
+Why the chat source is not enough:
+
+- Chat only draws messages.
+- Speech is a separate page.
 
 ## 1. Add the overlay in OBS
 
-On **Home**, copy **Overlay**. With the default port:
+On **Home**, copy **Overlay**.
+
+With the default port:
 
 ```text
 http://127.0.0.1:8080/obs/overlay
 ```
 
-1. In OBS, add a **Browser Source** (or reuse the one from [Setting up commands](Setting-up-commands#3-add-the-overlay-in-obs)).
-2. Paste that URL. No trailing slash. Do not use `http://127.0.0.1:8080/`.
-3. Set **Width** and **Height** large enough that the source stays in the scene. Full canvas (`1920×1080`) matches command clips. Speech itself draws nothing, but a hidden or zero-size source does not stay loaded.
+1. In OBS, add a **Browser Source**.
+   - Or reuse the one from [Setting up commands](Setting-up-commands#3-add-the-overlay-in-obs).
+2. Paste that URL.
+   - No trailing slash.
+   - Do not use `http://127.0.0.1:8080/`.
+3. Set **Width** and **Height** large enough that the source stays in the scene.
+   - Full canvas (`1920×1080`) matches command clips.
+   - Speech itself draws nothing.
+   - A hidden or zero-size source does not stay loaded.
 4. Leave **Custom CSS** empty.
-5. Turn on **Control audio via OBS**. That puts overlay audio in the OBS mixer. Raise that source if the stream is silent. Mute it and speech stops on the stream.
+5. Turn on **Control audio via OBS**.
+   - That puts overlay audio in the OBS mixer.
+   - Raise that source if the stream is silent.
+   - Mute it and speech stops on the stream.
 
-The page is already transparent. Nothing is drawn while someone is speaking.
+While someone is speaking:
 
-The app adds `v` so OBS loads this build’s page. Do not type `v` yourself.
+- The page is already transparent.
+- Nothing is drawn.
 
-**Shutdown source when not visible** unloads the page when this source is hidden or the current scene does not include it. Speech for that moment is dropped. Put the overlay on every scene that should talk, or leave the source visible.
+The `v` query:
 
-**Refresh browser when scene becomes active** reloads the page and cuts the line that is playing.
+- The app adds it so OBS loads this build’s page.
+- Do not type `v` yourself.
 
-If Home says **WEB SOCKET DISCONNECTED** on a preview, or the overlay status banner says that, ytmemchat is not running or the URL / port does not match Configuration.
+**Shutdown source when not visible** unloads the page when:
 
-One overlay source covers both TTS and command clips. Chat stays a second source: [Chat URL](Chat-URL).
+- This source is hidden.
+- The current scene does not include it.
+
+Speech for that moment is dropped.
+
+Put the overlay on every scene that should talk, or leave the source visible.
+
+**Refresh browser when scene becomes active**:
+
+- Reloads the page.
+- Cuts the line that is playing.
+
+**WEB SOCKET DISCONNECTED** on a Home preview means:
+
+- ytmemchat is not running.
+- Or the URL / port does not match Configuration.
+
+The overlay status banner can say the same thing.
+
+Sources:
+
+- One overlay source covers both TTS and command clips.
+- Chat stays a second source: [Chat URL](Chat-URL).
 
 ## 2. Turn TTS on
 
@@ -53,36 +101,107 @@ One overlay source covers both TTS and command clips. Chat stays a second source
 | Windows | PowerShell `System.Speech` |
 | Linux | `espeak` |
 
-On Linux, install `espeak` if the voice list is empty (`espeak` on the package manager for your distro). A missing voice or engine fails that line only. Chat and commands still run. The failure is logged; the overlay stays quiet for that message.
+On Linux, if the voice list is empty:
 
-There is no TTS volume field. Playback gain is `1`. Use the OBS mixer on this Browser Source to make it louder or quieter.
+- Install `espeak`.
+- Use the package manager for your distro.
+
+If a voice or engine is missing:
+
+- That line fails only.
+- Chat and commands still run.
+- The failure is logged.
+- The overlay stays quiet for that message.
+
+Volume:
+
+- There is no TTS volume field.
+- Playback gain is `1`.
+- Use the OBS mixer on this Browser Source to make it louder or quieter.
 
 ## What gets spoken
 
 For each new chat line:
 
 1. The text is always sent to the chat page.
-2. If **Alerts** is on and the line matches a command, the overlay plays that clip and **does not** speak. See [Setting up commands](Setting-up-commands#how-a-match-works).
-3. Otherwise, if TTS is on, the **message text** is spoken. The author name is not added.
+2. If **Alerts** is on and the line matches a command, the overlay plays that clip.
+   - It **does not** speak.
+   - See [Setting up commands](Setting-up-commands#how-a-match-works).
+3. Otherwise, if TTS is on, the **message text** is spoken.
+   - The author name is not added.
 
-Emoji is removed first. A line that is only emoji is not spoken. Extra spaces are collapsed.
+Before the line is spoken:
 
-If Alerts is off, `@jump` is ordinary text and can be read aloud. Turn alerts on when that token should play a clip instead.
+- Emoji is removed.
+- A line that is only emoji is not spoken.
+- Extra spaces are collapsed.
 
-Speech is one line at a time. The next line waits until the current one finishes. A busy chat can lag behind. Command clips are not in this queue: a meme can play while someone is still being read, and a meme does not wait for speech.
+If Alerts is off:
+
+- `@jump` is ordinary text and can be read aloud.
+- Turn alerts on when that token should play a clip instead.
+
+The speech queue:
+
+- Speech is one line at a time.
+- The next line waits until the current one finishes.
+- A busy chat can lag behind.
+
+Command clips are outside that queue:
+
+- A meme can play while someone is still being read.
+- A meme does not wait for speech.
 
 ## Stop a line
 
-**Interrupt speech** on Home stops the utterance that is playing. Lines already waiting still play afterward. It does not stop a command clip.
+What **Interrupt speech** on Home does:
 
-The same action is the global shortcut on Configuration (default `Ctrl+Shift+I`, Control, not Command). It works while OBS is fullscreen and this window is in the background. Linux needs X11, not a pure Wayland session. If the shortcut fails to register, Configuration and Home show the error.
+- Stops the utterance that is playing.
+- Lines already waiting still play afterward.
+- It does not stop a command clip.
 
-`POST /api/interrupt` does the same thing when **HTTP API** is on. The Home button does not need that toggle.
+The same action is the global shortcut on Configuration.
 
-Closing ytmemchat stops overlay audio. The source then shows that the socket is down until you open the app again.
+The shortcut:
+
+- Default is `Ctrl+Shift+I`.
+- Control, not Command.
+- It works while OBS is fullscreen.
+- It works while this window is in the background.
+
+On Linux:
+
+- Needs X11.
+- Not a pure Wayland session.
+
+If the shortcut fails to register, Configuration and Home show the error.
+
+Other ways to interrupt:
+
+- `POST /api/interrupt` when **HTTP API** is on.
+- The Home button does not need that toggle.
+
+When you close ytmemchat:
+
+- Overlay audio stops.
+- The source shows that the socket is down until you open the app again.
 
 ## Try it
 
-On **Test**, type `hello` and click **Send**. Author on the chat page is `test`. The overlay speaks `hello` if TTS is on and the overlay source is running. YouTube **Start** is not required. See [Test](Test).
+1. On **Test**, type `hello` and click **Send**.
 
-A real stream speaks only **new** lines after you click **Start**. History from before Start is not read.
+What you should see:
+
+- Author on the chat page is `test`.
+- YouTube **Start** is not required.
+- See [Test](Test).
+
+The overlay speaks `hello` when both are true:
+
+- TTS is on.
+- The overlay source is running.
+
+A real stream:
+
+- Speaks only **new** lines after you click **Start**.
+- History from before Start is not read.
