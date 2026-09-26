@@ -33,8 +33,14 @@ commands:
     scale: 1.2
 ```
 
+The footer buttons are icons. Hover one to see its name.
+
+**Add command**, **Reload**, and **Save YAML** sit on the left. **Play random** and **Copy commands** sit on the right.
+
 **Add command** appends a row. **Save YAML** writes the file. **Reload** discards unsaved edits. Sort by Command or Filename only changes the on-screen order until you save.
+
+**Copy commands** copies the names on screen. Each line starts with the token from Configuration. A blank name is skipped.
 
 **Play random** sends one command that has a file, chosen at random, using the volume and scale in the editor. Commands with a blank file are skipped. The per-row **Play** sends that one command. Both need Alerts on and the overlay listening.
 
-The folder icon on File needs a media folder on Configuration. Paths outside that folder are rejected.
+The folder icon on File needs a media folder on Configuration. Paths outside that folder are rejected. If Name is empty, the filename without its extension becomes the Name. A Name already typed stays as it is.
