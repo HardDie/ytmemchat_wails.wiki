@@ -16,7 +16,7 @@ Each new chat line is handled in this order:
 
 A viewer who types `@jump` sees the message in chat and gets the jump clip. The message is **not** read aloud. A line with no matching command can be spoken. Step-by-step: [Setting up commands](Setting-up-commands) and [Text to speech](Text-to-speech).
 
-Alerts and TTS both play on the overlay page, not in the operator window. Add an OBS **Browser Source** for:
+Alerts and TTS both play on the overlay page, not in the ytmemchat window. Add an OBS **Browser Source** for:
 
 ```text
 http://127.0.0.1:8080/obs/overlay
@@ -62,13 +62,13 @@ If the token is present but the name is not in `commands.yaml`, that is not an a
 
 ### Media folder
 
-Directory of those files. They are served at `/obs/media/`. The overlay loads `/obs/media/<file>`. If this folder is empty, media URLs 404.
+Directory of those files. Browse is the only way to set it. They are served at `/obs/media/`. The overlay loads `/obs/media/<file>`. If this folder is empty, media URLs 404.
 
 `commands.yaml` is `<media folder>/commands.yaml`. The Commands pane creates that file when you save the first command. See [Commands](Commands).
 
 ### Use custom commands.yaml path
 
-Off by default. Turn it on to pick a YAML file outside the media folder. Browse still picks an existing `.yaml` or `.yml`.
+Off by default. Turn it on to use a YAML file outside the media folder. Browse is the only way to set that path. It picks an existing `.yaml` or `.yml`.
 
 A missing custom file fails Start. Unchecking this and saving returns to the file inside the media folder. The old custom file stays on disk.
 
@@ -117,7 +117,7 @@ Home also has **Interrupt speech** for the same action. `POST /api/interrupt` do
 
 ## HTTP API
 
-Off on first launch. When on, the local server exposes operator endpoints. Those endpoints are not for OBS.
+Off on first launch. When on, scripts on this computer can call the local server. OBS does not use these endpoints.
 
 ```bash
 curl -X POST http://127.0.0.1:8080/api/webhook \
@@ -133,6 +133,16 @@ The **Test** pane Send button is the same path. The author is `test`. Send does 
 
 ---
 
+## Debug
+
+Off on first launch.
+
+When it is on, the app log records each chat line, command match, and speech step.
+
+OBS events include `"debug": true`. The chat and overlay browser consoles print those steps.
+
+---
+
 ## Settings file
 
 The pane footer shows the JSON path.
@@ -145,4 +155,4 @@ Typical locations:
 | Windows | `%AppData%\ytmemchat\config.json` |
 | Linux | `~/.config/ytmemchat/config.json` |
 
-Do not put secrets in the git repo. The file mode is `0600` because it can hold the API key.
+The file mode is `0600`. Only your user can read it. The API key is in this file when the OS keychain is not used.
