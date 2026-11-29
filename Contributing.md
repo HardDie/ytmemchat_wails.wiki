@@ -20,7 +20,7 @@ make doc PKG=./internal/tts
 make doc-all PKG=./internal/tts
 ```
 
-GitHub Actions (`.github/workflows/test.yml`) runs the same `go test` commands as `make test`, then `make test-integration`, on every push and pull request. It does not invoke `make`.
+GitHub Actions (`.github/workflows/test.yml`) runs the same `go test` commands as `make test` on Linux. A second job runs the `make test-integration` command on Linux, macOS, and Windows. Both run on every push and pull request. They do not invoke `make`.
 
 Push a `vMAJOR.MINOR.PATCH` tag to publish archives such as `ytmemchat-v0.1.0-linux-amd64.tar.gz` (`.github/workflows/release.yml`).
 
@@ -39,6 +39,8 @@ Each Go package needs a package comment and comments on all exports. Check from 
 | `internal/tts` | Ported | `go doc -all ./internal/tts` |
 | `internal/hotkey` | Implemented | `go doc -all ./internal/hotkey` |
 | `internal/secret` | Implemented | `go doc -all ./internal/secret` |
+| `internal/theme` | Implemented | `go doc -all ./internal/theme` |
 | `pkg/archive` | Implemented | `go doc -all ./pkg/archive` |
 | `pkg/update` | Implemented | `go doc -all ./pkg/update` |
+| `pkg/version` | Implemented | `go doc -all ./pkg/version` |
 | `package main` (App core) | Implemented | `go doc -all .` |

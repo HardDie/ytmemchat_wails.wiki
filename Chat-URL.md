@@ -16,16 +16,18 @@ Add query parameters after `?`, joined with `&`. Restart or refresh the Browser 
 
 | Parameter | Default | Values | What it changes |
 |---|---|---|---|
-| `transparent` | off (dark `#18181b` page background) | `1` or `true` | Makes the page background transparent so gameplay shows through. Message rows still have a light frosted panel. |
-| `fontSize` | `16px` | A CSS size **with a unit**, for example `20px` or `1.25rem` | Message text size (author name and body). Avatars stay 32px. |
-| `textColor` | `efeff1` (light gray) | Hex, with or without `#` | Message body color. Author names stay the accent purple; they are not this parameter. |
+| `transparent` | off (dark `#18181b` page background) | `1` or `true` | Makes the page background transparent so gameplay shows through. In `default`, message rows still have a light frosted panel. |
+| `fontSize` | the theme size (`16px` in `default`) | A CSS size **with a unit**, for example `20px` or `1.25rem` | Message text size (author name and body). Avatars stay 32px. |
 | `cap` | `100` | Positive integer, or `0` / `none` / `off` / `unlimited` | How many newest chat rows to keep. `0` and the named values mean no cap. |
+| `theme` | `default` | A theme name, such as `try-to-play-dark-1080` | Loads that chat theme. An unknown name uses `default`. `fontSize` still wins over the theme's size. See [Chat themes](Chat-themes). |
 
 `transparent=0`, empty values, and unknown names are ignored.
 
+On **Home**, the **Theme** list next to the Chat URL adds `theme` for you. Pick a theme, then **Copy**. The app saves your choice and restores it on the next launch. If the saved theme file is gone, the list shows `default` and the Chat URL has no `theme`; put the file back and click **Refresh** to get it again. Themes you add to the user folder show with a `user` marker. Click **Refresh** after adding a file, or **Open themes folder** to find the folder.
+
 `v` is not one of these. The app adds it (the release tag, or the commit while developing) so OBS loads the page and `script.js` for the running build. Leave it off the Browser Source URL.
 
-A missing or old `v` is redirected to the current one. Your `cap`, `transparent`, `fontSize`, and `textColor` values stay.
+A missing or old `v` is redirected to the current one. Your `cap`, `transparent`, `fontSize`, and `theme` values stay.
 
 ## Examples
 
@@ -35,16 +37,16 @@ Dark panel (default), larger type:
 http://127.0.0.1:8080/obs/chat?fontSize=22px
 ```
 
-Over gameplay, white text:
+Over gameplay, larger type:
 
 ```text
-http://127.0.0.1:8080/obs/chat?transparent=1&textColor=ffffff
+http://127.0.0.1:8080/obs/chat?transparent=1&fontSize=20px
 ```
 
-All three:
+Built-in `try-to-play-dark` theme for a 1440p canvas, over the stream overlay (use `try-to-play-dark-1080` on a 1080p canvas):
 
 ```text
-http://127.0.0.1:8080/obs/chat?transparent=1&fontSize=20px&textColor=ffe08a
+http://127.0.0.1:8080/obs/chat?theme=try-to-play-dark-1440&transparent=1
 ```
 
 Keep every line (no cap):
@@ -52,8 +54,6 @@ Keep every line (no cap):
 ```text
 http://127.0.0.1:8080/obs/chat?cap=none
 ```
-
-`textColor=fff` and `textColor=#ffffff` are both valid.
 
 ## OBS notes
 
